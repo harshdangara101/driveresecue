@@ -2,8 +2,10 @@ package Admin;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Date;
 
 import org.apache.commons.io.FileUtils;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.OutputType;
@@ -13,9 +15,16 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
-public class smokeone {
+public class smokeone  {
 
-	public static void main(String[] args) throws InterruptedException, IOException {
+	
+	
+@Test
+
+	
+	public  void verifyregistration() throws InterruptedException, IOException
+	
+	{
 		
 		System.setProperty("webdriver.gecko.driver", "F:\\driver\\geckodriver.exe");
 
@@ -27,7 +36,7 @@ public class smokeone {
 		    
         
         // Log in Flow////
-        driver.findElement(By.xpath("//input[@name='email']")).sendKeys("fasttow@mailinator.com");
+        driver.findElement(By.xpath("//input[@name='email']")).sendKeys("driverescue@mailinator.com");
         driver.findElement(By.xpath("//input[@name='password']")).sendKeys("Octal@123");
         Thread.sleep(15000);
         driver.findElement(By.xpath("//button[contains(.,'Login')]")).click();
@@ -36,12 +45,16 @@ public class smokeone {
         Thread.sleep(10000);
         
         
-        driver.findElement(By.xpath("//div[contains(@class,'block bg-gradientTo w-[220px] xl:w-[280px] fixed h-full overflow-y-auto')]//span[2]//*[name()='svg']")).click();
         
-        /*
+     
+        
+  //      driver.findElement(By.xpath("//div[contains(@class,'block bg-gradientTo w-[220px] xl:w-[280px] fixed h-full overflow-y-auto')]//span[2]//*[name()='svg']")).click();
+        
+       
         
       /////////Add Sub Admin//////
-        Thread.sleep(5000);
+      
+      
         
         driver.findElement(By.xpath("//a[contains(.,'Subadmin Manager')]")).click();
         Thread.sleep(2000);
@@ -51,9 +64,9 @@ public class smokeone {
         driver.findElement(By.xpath("//input[@id='firstName']")).sendKeys("Terry");
         Thread.sleep(2000);
         driver.findElement(By.xpath("//input[@id='lastName']")).sendKeys("Test");
-        Thread.sleep(2000);
-        driver.findElement(By.xpath("//input[@id='email']")).sendKeys("terry13@mailnator.com");
-        Thread.sleep(2000);
+        Thread.sleep(10000);
+        driver.findElement(By.xpath("//input[@id='email']")).sendKeys(generateemail());
+        Thread.sleep(10000);
         driver.findElement(By.xpath("//input[@type='tel']")).sendKeys("7014013");
         Thread.sleep(2000);
         driver.findElement(By.xpath("//textarea[@placeholder='Enter Address']")).sendKeys("lsljsfjsdf ljfljf sf fls flf ");
@@ -62,7 +75,8 @@ public class smokeone {
         Thread.sleep(2000);
         driver.findElement(By.xpath("//button[@type='submit']")).click();
      
-        
+
+       
         //Sub Admin Search//
         
         
@@ -83,7 +97,7 @@ public class smokeone {
         
         driver.findElement(By.xpath("//button[@title=\"Reset\"]")).click();
         
-       
+       /*
         
         //Sub Admin filter by calendar
        
@@ -309,9 +323,9 @@ public class smokeone {
         Thread.sleep(5000);
         driver.findElement(By.xpath("//a[@type='button'][contains(.,'Add Offer')]")).click();
         Thread.sleep(3000);
-        driver.findElement(By.xpath("//input[contains(@name,'name')]")).click();
+        driver.findElement(By.xpath("//input[contains(@name,'name')]")).sendKeys("Mayoffer");
         Thread.sleep(4000);
-        driver.findElement(By.xpath("//div[text()='Select Type']")).click();
+        driver.findElement(By.xpath("//div[text()='Select Type']")).sendKeys("20");
         Thread.sleep(5000);
         driver.findElement(By.xpath("//div[text()='Percentage']")).click();
         Thread.sleep(4000);
@@ -327,7 +341,7 @@ public class smokeone {
         Thread.sleep(4000);
         
         
-        driver.findElement(By.xpath("//input[contains(@name,'code')]")).click();
+        driver.findElement(By.xpath("//input[contains(@name,'code')]")).sendKeys("MAY20");
         
      
        
@@ -336,4 +350,29 @@ public class smokeone {
         
         }
 
+	
+	
+	private static CharSequence allLower() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+
+	public static String generateemail() 
+	{
+
+		Date date = new Date();
+		String dateString = date.toString();
+		String noSpaceDateString = dateString.replaceAll("\\s", "");
+		String noSpaceAndnoColonDateString = noSpaceDateString.replaceAll("\\:", "");
+		String emailWithTimeStamp = noSpaceAndnoColonDateString+"@gmail.com";
+		String allLower = emailWithTimeStamp.toLowerCase();
+		return allLower;
+		//System.out.println(allLower);
+		
+			
+	}
+	
+	
 }
